@@ -2,9 +2,9 @@
 
 namespace App\Models;
 
-use Illuminate\Database\Eloquent\Model;
+use Illuminate\Foundation\Auth\User as Authenticatable;
 
-class User extends Model
+class User extends Authenticatable
 {
     protected $table = 'users';
 
@@ -19,5 +19,11 @@ class User extends Model
 
     protected $hidden = [
         'password',
+        'remember_token',
     ];
+
+    public function getAuthPasswordName()
+    {
+        return 'password';
+    }
 }
