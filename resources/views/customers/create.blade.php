@@ -143,6 +143,7 @@
                 name="email"
                 value="{{ old('email') }}"
                 placeholder="Enter email address"
+                required
             >
 
             @error('email')

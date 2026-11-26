@@ -144,6 +144,7 @@
                 name="email"
                 value="{{ old('email', $customer->email) }}"
                 placeholder="Enter email address"
+                required
             >
 
             @error('email')

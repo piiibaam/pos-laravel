@@ -2,10 +2,14 @@
 
 namespace App\Http\Controllers;
 
+use App\Http\Controllers\Controller;
 use App\Models\User;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Hash;
+use Illuminate\Support\Facades\Storage;
+use Illuminate\Support\Str;
 use Illuminate\Validation\Rule;
+use Intervention\Image\Laravel\Facades\Image;
 
 class UserController extends Controller
 {
@@ -64,6 +68,7 @@ class UserController extends Controller
             ],
             'full_name' => 'required|string|max:100',
             'password' => 'nullable|string|min:8|confirmed',
+            'avatar' => 'nullable|image|mimes:jpg,jpeg,png,webp|max:2048',
         ]);
 
         if (!empty($validated['password'])) {
@@ -72,7 +77,32 @@ class UserController extends Controller
             unset($validated['password']);
         }
 
+        $oldAvatar = $user->avatar;
+
+        if ($request->hasFile('avatar')) {
+            $image = Image::read($request->file('avatar'))
+                ->cover(200, 200)
+                ->toWebp(80);
+
+            $avatarPath = 'avatars/' . Str::uuid() . '.webp';
+
+            Storage::disk('public')->put(
+                $avatarPath,
+                (string) $image
+            );
+
+            $validated['avatar'] = $avatarPath;
+        }
+
         $user->update($validated);
+
+        if (
+            $request->hasFile('avatar') &&
+            $oldAvatar &&
+            $oldAvatar !== $user->avatar
+        ) {
+            Storage::disk('public')->delete($oldAvatar);
+        }
 
         return redirect()->route('users.index')
             ->with('success', 'User updated successfully!');

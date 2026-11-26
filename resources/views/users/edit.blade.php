@@ -121,7 +121,11 @@
 
     <h2>User Account Information</h2>
 
-    <form action="{{ route('users.update', $user->id) }}" method="POST">
+    <form
+        action="{{ route('users.update', $user->id) }}"
+        method="POST"
+        enctype="multipart/form-data"
+    >
         @csrf
         @method('PUT')
 
@@ -153,6 +157,38 @@
             >
 
             @error('full_name')
+                <p class="error-message">{{ $message }}</p>
+            @enderror
+        </div>
+
+        <div class="form-group">
+            <label>Current Profile Picture</label>
+
+            <div style="margin-bottom: 12px;">
+                <img
+                    src="{{ $user->avatar ? asset('storage/' . $user->avatar) : asset('images/avatar-placeholder.svg') }}"
+                    alt="User Avatar"
+                    width="120"
+                    height="120"
+                    style="object-fit: cover; border-radius: 50%;"
+                >
+            </div>
+
+            <label for="avatar">Upload New Profile Picture</label>
+
+            <input
+                type="file"
+                id="avatar"
+                name="avatar"
+                accept="image/jpeg,image/png,image/webp"
+            >
+
+            <p class="form-note">
+                Accepted formats: JPG, JPEG, PNG, and WebP.
+                Maximum file size: 2 MB.
+            </p>
+
+            @error('avatar')
                 <p class="error-message">{{ $message }}</p>
             @enderror
         </div>

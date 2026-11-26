@@ -67,7 +67,7 @@
     .user-table {
         width: 100%;
         border-collapse: collapse;
-        min-width: 650px;
+        min-width: 750px;
     }
 
     .user-table th {
@@ -81,6 +81,14 @@
         padding: 16px;
         border-bottom: 1px solid #edf0f5;
         vertical-align: middle;
+    }
+
+    .user-avatar {
+        width: 50px;
+        height: 50px;
+        object-fit: cover;
+        border-radius: 50%;
+        display: block;
     }
 
     .actions {
@@ -270,6 +278,7 @@
             <thead>
                 <tr>
                     <th>ID</th>
+                    <th>Avatar</th>
                     <th>Username</th>
                     <th>Full Name</th>
                     <th>Actions</th>
@@ -280,6 +289,15 @@
                 @forelse ($users as $user)
                     <tr>
                         <td>{{ $user->id }}</td>
+
+                        <td>
+                            <img
+                                src="{{ $user->avatar ? asset('storage/' . $user->avatar) : asset('images/avatar-placeholder.svg') }}"
+                                alt="{{ $user->full_name }}"
+                                class="user-avatar"
+                            >
+                        </td>
+
                         <td>{{ $user->username }}</td>
                         <td>{{ $user->full_name }}</td>
 
@@ -310,7 +328,7 @@
                     </tr>
                 @empty
                     <tr>
-                        <td colspan="4" class="empty-state">
+                        <td colspan="5" class="empty-state">
                             No users found.
                         </td>
                     </tr>
